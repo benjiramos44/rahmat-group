@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout Pesanan – Rahmat Group</title>
+  <meta name="description" content="Checkout pemesanan peci Rahmat Group." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-award-fill me-1"></i>RAHMAT <span>GROUP</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+          <li class="nav-item"><a class="nav-link" href="cara-pesan.html">Cara Pesan</a></li>
+          <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</a></li>
+          <li class="nav-item"><a class="nav-link" href="akun.html"><i class="bi bi-person-circle me-1"></i>Akun Saya</a></li>
+          <li class="nav-item">
+            <a class="nav-link nav-cart-btn" href="keranjang.html" title="Keranjang Belanja">
+              <i class="bi bi-cart3 fs-5"></i>
+              <span class="cart-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== PAGE HEADER ========== -->
+  <section class="page-header">
+    <div class="container">
+      <h1><i class="bi bi-bag-check-fill me-2"></i>Checkout Pesanan</h1>
+      <p>Lengkapi alamat pengiriman dan pilih metode pembayaran</p>
+    </div>
+  </section>
+
+  <!-- ========== KONTEN CHECKOUT ========== -->
+  <section class="section-pad">
+    <div class="container">
+      <form onsubmit="prosesCheckout(event)">
+        <div class="row g-4">
+          
+          <!-- Kolom Kiri: Form Alamat & Pengiriman -->
+          <div class="col-lg-7">
+            <div class="form-section mb-4">
+              <h5 class="fw-bold mb-3" style="color: var(--hijau-tua);">
+                <i class="bi bi-geo-alt-fill me-2 text-danger"></i>1. Alamat Pengiriman
+              </h5>
+              
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Nama Penerima *</label>
+                  <input type="text" id="checkoutNama" class="form-control" placeholder="Contoh: Budi Santoso" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">Nomor WhatsApp/HP *</label>
+                  <input type="tel" id="checkoutHp" class="form-control" placeholder="Contoh: 08123456789" required>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Email <span class="text-muted">(opsional)</span></label>
+                <input type="email" id="checkoutEmail" class="form-control" placeholder="alamat@email.com">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Alamat Lengkap *</label>
+                <textarea id="checkoutAlamat" class="form-control" rows="3" placeholder="Nama Jalan, No. Rumah, RT/RW, Kelurahan, Kecamatan" required></textarea>
+              </div>
+
+              <div class="row">
+                <div class="col-md-7 mb-3">
+                  <label class="form-label">Kota / Kabupaten *</label>
+                  <input type="text" id="checkoutKota" class="form-control" placeholder="Contoh: Surabaya" required>
+                </div>
+                <div class="col-md-5 mb-3">
+                  <label class="form-label">Kode Pos</label>
+                  <input type="text" id="checkoutKodePos" class="form-control" placeholder="60241">
+                </div>
+              </div>
+
+              <div class="mb-2">
+                <label class="form-label">Catatan Pesanan <span class="text-muted">(opsional)</span></label>
+                <input type="text" id="checkoutCatatan" class="form-control" placeholder="Contoh: Tolong bungkus dobel bubble wrap">
+              </div>
+            </div>
+
+            <!-- Kurir & Ekspedisi -->
+            <div class="form-section mb-4">
+              <h5 class="fw-bold mb-3" style="color: var(--hijau-tua);">
+                <i class="bi bi-truck me-2 text-primary"></i>2. Pilihan Kurir & Ekspedisi
+              </h5>
+              <div class="mb-3">
+                <label class="form-label">Pilih Jasa Ekspedisi</label>
+                <select id="pilihanKurir" class="form-select" onchange="updateHitunganCheckout()">
+                  <option value="jne-reg">JNE Reguler (Rp 18.000) – 2-3 Hari</option>
+                  <option value="jnt-ez">J&T Express EZ (Rp 19.000) – 1-3 Hari</option>
+                  <option value="sicepat">SiCepat REG (Rp 17.000) – 2-3 Hari</option>
+                  <option value="pos-kilat">Pos Indonesia Kilat (Rp 15.000) – 3-4 Hari</option>
+                  <option value="ambil-toko">Ambil Langsung di Toko (Gratis / Rp 0)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Metode Pembayaran -->
+            <div class="form-section">
+              <h5 class="fw-bold mb-3" style="color: var(--hijau-tua);">
+                <i class="bi bi-wallet2 me-2 text-warning"></i>3. Metode Pembayaran
+              </h5>
+
+              <div class="form-check mb-2 p-3 bg-white rounded border">
+                <input class="form-check-input" type="radio" name="metodePembayaran" id="payBank" value="Transfer Bank (BRI / BCA / Mandiri)" checked>
+                <label class="form-check-label fw-bold d-block" for="payBank">
+                  <i class="bi bi-bank me-2 text-success"></i> Transfer Bank (BRI / BCA / Mandiri)
+                  <span class="d-block small text-muted fw-normal">Nomor rekening akan dikirimkan otomatis ke WhatsApp.</span>
+                </label>
+              </div>
+
+              <div class="form-check mb-2 p-3 bg-white rounded border">
+                <input class="form-check-input" type="radio" name="metodePembayaran" id="payEwallet" value="E-Wallet (DANA / GoPay / OVO / ShopeePay)">
+                <label class="form-check-label fw-bold d-block" for="payEwallet">
+                  <i class="bi bi-phone me-2 text-primary"></i> E-Wallet (DANA / GoPay / OVO)
+                  <span class="d-block small text-muted fw-normal">QRIS dan nomor e-wallet akan dikirimkan oleh admin.</span>
+                </label>
+              </div>
+
+              <div class="form-check p-3 bg-white rounded border">
+                <input class="form-check-input" type="radio" name="metodePembayaran" id="payCod" value="COD (Bayar di Tempat)">
+                <label class="form-check-label fw-bold d-block" for="payCod">
+                  <i class="bi bi-cash-stack me-2 text-warning"></i> COD (Bayar di Tempat)
+                  <span class="d-block small text-muted fw-normal">Bayar tunai saat kurir mengantarkan peci ke rumah Anda.</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Ringkasan Pesanan & Tombol Konfirmasi -->
+          <div class="col-lg-5">
+            <div class="summary-card sticky-top" style="top: 100px;">
+              <h5><i class="bi bi-card-checklist me-2"></i>Ringkasan Pesanan</h5>
+
+              <div id="checkoutItemList" class="py-2 border-bottom mb-3" style="max-height: 220px; overflow-y: auto;">
+                <!-- Diisi otomatis oleh JavaScript -->
+              </div>
+
+              <div class="summary-row">
+                <span>Subtotal Produk</span>
+                <span id="checkoutSubtotal" class="fw-bold">Rp 0</span>
+              </div>
+
+              <div class="summary-row">
+                <span>Ongkos Kirim</span>
+                <span id="checkoutOngkir" class="fw-bold">Rp 18.000</span>
+              </div>
+
+              <div class="summary-row total">
+                <span>Total Pembayaran</span>
+                <span id="checkoutTotal">Rp 0</span>
+              </div>
+
+              <button type="submit" class="btn-wa w-100 py-3 mt-4 text-center justify-content-center fs-6">
+                <i class="bi bi-whatsapp me-2"></i> Konfirmasi Pesanan Sekarang
+              </button>
+
+              <div class="p-3 bg-light rounded-3 mt-3 text-muted small">
+                <p class="mb-1"><i class="bi bi-info-circle text-primary me-1"></i> Setelah klik tombol di atas:</p>
+                <ol class="mb-0 ps-3">
+                  <li>Pesanan otomatis tercatat di <strong>Akun & Riwayat Anda</strong>.</li>
+                  <li>WhatsApp akan terbuka dengan format invoice resmi siap kirim ke admin.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5><i class="bi bi-award-fill me-1"></i> Rahmat Group</h5>
+          <p class="small" style="opacity:0.75;">Produsen peci & songkok berkualitas tinggi.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Halaman</h5>
+          <ul class="list-unstyled small">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="keranjang.html">Keranjang</a></li>
+            <li><a href="akun.html">Akun Saya</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Hubungi Kami</h5>
+          <ul class="list-unstyled small">
+            <li><i class="bi bi-whatsapp me-2"></i><a href="https://wa.me/6281234567890">+62 812-3456-7890</a></li>
+            <li class="mt-1"><i class="bi bi-geo-alt me-2"></i>Alamat toko Anda di sini</li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="footer-bottom">© 2024 Rahmat Group. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/produk.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    renderHalamanCheckout();
+  </script>
+</body>
+</html>

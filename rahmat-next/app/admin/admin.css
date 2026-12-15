@@ -1,0 +1,648 @@
+/* ============================================================
+   ADMIN PANEL - RAHMAT GROUP (GLASSMORPHISM SYSTEM)
+   Tema Terang & Gelap | Dasar Hijau Tua Rahmat Group + Aksen Emas
+   ============================================================ */
+
+.admin-container {
+  --radius: 18px;
+  --radius-sm: 12px;
+  --glass-blur: 14px;
+  --aksen-hijau: #4ade80;
+  --aksen-hijau-tua: #1a4731;
+  --aksen-emas: #f0c040;
+  --aksen-emas-tua: #c8992a;
+
+  /* Tema Gelap (bawaan variabel dasar) */
+  --bg-gradasi: linear-gradient(135deg, #091a12 0%, #0f2e20 48%, #164430 100%);
+  --blob-1: rgba(45, 122, 79, 0.42);
+  --blob-2: rgba(200, 153, 42, 0.24);
+  --blob-3: rgba(16, 185, 129, 0.22);
+
+  --glass-bg: rgba(16, 38, 28, 0.62);
+  --glass-bg-dense: rgba(13, 32, 23, 0.84);
+  --glass-bg-sidebar: rgba(12, 30, 22, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-hover: rgba(240, 192, 64, 0.48);
+  --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.28);
+
+  --teks-putih: #f9fafb;
+  --teks-redup: #d1d5db;
+  --border-halus: rgba(255, 255, 255, 0.14);
+  --hijau-kartu: #1a5c40;
+  --hijau-hover: #21724f;
+  --hijau-aksen: #4ade80;
+  --lebar-sidebar: 276px;
+
+  display: flex;
+  min-height: 100vh;
+  font-family: "Inter", "Poppins", sans-serif;
+  background: var(--bg-gradasi);
+  color: var(--teks-putih);
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Tema Terang Glassmorphism */
+[data-tema="terang"] .admin-container {
+  --bg-gradasi: linear-gradient(135deg, #e6f2ec 0%, #d4ebe0 48%, #eef5ef 100%);
+  --blob-1: rgba(26, 71, 49, 0.22);
+  --blob-2: rgba(200, 153, 42, 0.24);
+  --blob-3: rgba(45, 122, 79, 0.18);
+
+  --glass-bg: rgba(255, 255, 255, 0.68);
+  --glass-bg-dense: rgba(255, 255, 255, 0.88);
+  --glass-bg-sidebar: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(26, 71, 49, 0.16);
+  --glass-border-hover: rgba(200, 153, 42, 0.65);
+  --glass-shadow: 0 10px 28px rgba(26, 71, 49, 0.12);
+
+  --teks-putih: #0f1f17;
+  --teks-redup: #2f4539;
+  --border-halus: rgba(26, 71, 49, 0.12);
+  --hijau-kartu: #1a4731;
+  --hijau-hover: #246144;
+  --hijau-aksen: #166534;
+}
+
+/* Latar bentuk kabur CSS fixed tanpa gambar besar */
+.admin-container::before,
+.admin-container::after {
+  content: "";
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(60px);
+}
+
+.admin-container::before {
+  width: 420px;
+  height: 420px;
+  top: -110px;
+  right: -80px;
+  background: radial-gradient(circle, var(--blob-1), transparent 70%);
+}
+
+.admin-container::after {
+  width: 380px;
+  height: 380px;
+  bottom: -100px;
+  left: 140px;
+  background: radial-gradient(circle, var(--blob-2), var(--blob-3), transparent 70%);
+}
+
+/* ============================================================
+   SISTEM KELAS .glass DAN VARIANNYA
+   ============================================================ */
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-dense {
+  background: var(--glass-bg-dense);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 12px 34px rgba(200, 153, 42, 0.16);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass,
+  .glass-sidebar,
+  .stat-box,
+  .kotak-chart {
+    background: rgba(16, 42, 30, 0.94);
+  }
+  .glass-dense,
+  .kotak-tabel {
+    background: rgba(13, 32, 23, 0.97);
+  }
+  [data-tema="terang"] .glass,
+  [data-tema="terang"] .glass-sidebar,
+  [data-tema="terang"] .stat-box,
+  [data-tema="terang"] .kotak-chart {
+    background: rgba(255, 255, 255, 0.94);
+  }
+  [data-tema="terang"] .glass-dense,
+  [data-tema="terang"] .kotak-tabel {
+    background: rgba(255, 255, 255, 0.98);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .admin-container {
+    --glass-bg: rgba(16, 42, 30, 0.96);
+    --glass-bg-dense: rgba(13, 32, 23, 0.98);
+    --glass-bg-sidebar: rgba(12, 30, 22, 0.97);
+  }
+  [data-tema="terang"] .admin-container {
+    --glass-bg: rgba(255, 255, 255, 0.96);
+    --glass-bg-dense: rgba(255, 255, 255, 0.99);
+    --glass-bg-sidebar: rgba(255, 255, 255, 0.98);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass,
+  .admin-sidebar,
+  .sidebar-btn,
+  .btn-simpan {
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   SIDEBAR KACA MENGAMBANG
+   ============================================================ */
+.admin-sidebar {
+  width: calc(var(--lebar-sidebar) - 24px);
+  margin: 12px 0 12px 12px;
+  background: var(--glass-bg-sidebar);
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1030;
+  overflow-y: auto;
+  transition: transform 0.25s ease;
+}
+
+.admin-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 1025;
+}
+
+.sidebar-header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-halus);
+}
+
+.sidebar-brand {
+  font-weight: 700;
+  font-size: 1.12rem;
+  color: var(--teks-putih);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.sidebar-brand .dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--aksen-emas);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(240, 192, 64, 0.7);
+}
+
+.sidebar-subbrand {
+  font-size: 0.78rem;
+  color: var(--teks-redup);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.sidebar-nav {
+  padding: 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+}
+
+.sidebar-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--teks-putih);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.sidebar-btn:hover {
+  background-color: rgba(200, 153, 42, 0.14);
+  border-color: rgba(200, 153, 42, 0.28);
+  color: var(--teks-putih);
+}
+
+.sidebar-btn.active {
+  background: linear-gradient(135deg, rgba(26, 92, 64, 0.92), rgba(33, 114, 79, 0.88));
+  border-color: rgba(240, 192, 64, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  color: #ffffff;
+}
+
+.sidebar-btn.active .sidebar-btn-title {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.sidebar-btn.active .sidebar-btn-sub {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.sidebar-btn-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-btn-sub {
+  font-size: 0.76rem;
+  color: var(--teks-redup);
+}
+
+.sidebar-footer {
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--border-halus);
+}
+
+.btn-sidebar-keluar {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(220, 53, 69, 0.16);
+  border: 1px solid rgba(220, 53, 69, 0.4);
+  color: #f87171;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-tema="terang"] .btn-sidebar-keluar {
+  color: #b91c1c;
+  background: rgba(220, 53, 69, 0.1);
+}
+
+.btn-sidebar-keluar:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* ============================================================
+   KONTEN UTAMA DI SEBELAH KANAN
+   ============================================================ */
+.admin-main-wrapper {
+  margin-left: var(--lebar-sidebar);
+  flex: 1;
+  min-width: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+.admin-topbar-mobile {
+  display: none;
+  background: var(--glass-bg-sidebar);
+  border-bottom: 1px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  padding: 12px 16px;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.btn-menu-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--glass-border);
+  color: var(--teks-putih);
+  padding: 6px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.admin-content-area {
+  padding: 28px 32px 56px;
+  flex: 1;
+}
+
+.panel-judul-area {
+  margin-bottom: 22px;
+}
+
+.panel-judul {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--teks-putih);
+  margin-bottom: 4px;
+  letter-spacing: -0.2px;
+}
+
+.panel-subjudul {
+  font-size: 0.92rem;
+  color: var(--teks-redup);
+  font-weight: 400;
+}
+
+/* ============================================================
+   KARTU STATISTIK, CHART, & TABEL GLASS
+   ============================================================ */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-box {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  padding: 18px 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-box:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 12px 32px rgba(200, 153, 42, 0.15);
+}
+
+.stat-angka {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--hijau-aksen);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--teks-redup);
+}
+
+@media (max-width: 900px) {
+  .stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kotak-chart {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  padding: 22px;
+  margin-bottom: 24px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kotak-chart:hover {
+  border-color: var(--glass-border-hover);
+}
+
+.kotak-chart-judul {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--teks-putih);
+  margin-bottom: 16px;
+}
+
+.chart-dua-kolom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .chart-dua-kolom {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Tabel memakai glass-dense agar kontras tinggi */
+.kotak-tabel {
+  background: var(--glass-bg-dense);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+  padding: 20px 22px;
+  overflow-x: auto;
+  margin-bottom: 24px;
+}
+
+.kotak-tabel-judul {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--teks-putih);
+  margin-bottom: 14px;
+}
+
+table.admin-tabel {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.admin-tabel th {
+  color: var(--teks-redup);
+  font-weight: 600;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-halus);
+  text-align: left;
+}
+
+.admin-tabel td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border-halus);
+  color: var(--teks-putih);
+}
+
+.admin-tabel tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-tabel tr:hover td {
+  background-color: rgba(200, 153, 42, 0.08);
+}
+
+/* Badges */
+.badge-hijau  { background: #14532d; color: #dcfce7; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; display: inline-block; }
+.badge-kuning { background: #854d0e; color: #fef3c7; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; display: inline-block; }
+.badge-merah  { background: #991b1b; color: #fee2e2; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; display: inline-block; }
+.badge-abu    { background: #374151; color: #f3f4f6; padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; white-space: nowrap; display: inline-block; }
+
+.stok-baris-berubah td:first-child {
+  border-left: 3px solid var(--aksen-emas);
+}
+
+.stok-kartu-berubah {
+  border: 1px solid var(--aksen-emas) !important;
+}
+
+/* Form & Input Glass */
+.form-grup {
+  margin-bottom: 18px;
+}
+
+.form-label-admin {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--teks-redup);
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.form-input-admin,
+.glass-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  color: var(--teks-putih);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-tema="terang"] .admin-container .form-input-admin,
+[data-tema="terang"] .admin-container .glass-input {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(26, 71, 49, 0.22);
+  color: #0f1f17;
+}
+
+.form-input-admin:focus,
+.glass-input:focus {
+  border-color: var(--aksen-emas);
+  box-shadow: 0 0 0 3px rgba(200, 153, 42, 0.2);
+}
+
+.admin-container select.form-input-admin,
+.admin-container select.form-input-admin option {
+  background-color: #122a1f;
+  color: #f9fafb;
+}
+
+[data-tema="terang"] .admin-container select.form-input-admin,
+[data-tema="terang"] .admin-container select.form-input-admin option {
+  background-color: #ffffff;
+  color: #0f1f17;
+}
+
+.btn-simpan {
+  background: linear-gradient(135deg, var(--hijau-kartu), var(--hijau-hover));
+  color: #ffffff;
+  border: 1px solid rgba(240, 192, 64, 0.35);
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-simpan:hover {
+  border-color: var(--aksen-emas);
+  box-shadow: 0 6px 18px rgba(26, 71, 49, 0.3);
+}
+
+[data-tema="terang"] .admin-container .btn-outline-light {
+  color: #0f1f17;
+  border-color: rgba(26, 71, 49, 0.35);
+}
+
+[data-tema="terang"] .admin-container .btn-outline-light:hover {
+  background-color: rgba(26, 71, 49, 0.1);
+  color: #0f1f17;
+}
+
+/* Modal Glass */
+.admin-container .modal-content.bg-dark {
+  background: var(--glass-bg-dense) !important;
+  color: var(--teks-putih) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: var(--radius) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  backdrop-filter: blur(var(--glass-blur));
+}
+
+[data-tema="terang"] .admin-container .modal-content .btn-close-white {
+  filter: none;
+}
+
+/* ============================================================
+   RESPONSIF MOBILE (360px - 900px)
+   ============================================================ */
+@media (max-width: 900px) {
+  .admin-sidebar {
+    margin: 0;
+    width: 270px;
+    max-width: 82vw;
+    border-radius: 0 22px 22px 0;
+    transform: translateX(-105%);
+  }
+
+  .admin-sidebar.buka {
+    transform: translateX(0);
+  }
+
+  .admin-main-wrapper {
+    margin-left: 0;
+  }
+
+  .admin-topbar-mobile {
+    display: flex;
+  }
+
+  .admin-content-area {
+    padding: 18px 14px 40px;
+  }
+}

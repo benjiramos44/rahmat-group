@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Akun – Rahmat Group</title>
+  <meta name="description" content="Pendaftaran akun pelanggan baru Rahmat Group." />
+  <!-- Bootstrap 5 & Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts & Style -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="bg-light">
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-award-fill me-1"></i>RAHMAT <span>GROUP</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+          <li class="nav-item"><a class="nav-link" href="cara-pesan.html">Cara Pesan</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+          <li class="nav-item"><a class="nav-link active" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== KONTEN PENDAFTARAN ========== -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-5">
+        <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+          <div class="text-center mb-4">
+            <div class="d-inline-flex align-items-center justify-content-center bg-success-subtle text-success rounded-circle mb-3" style="width: 60px; height: 60px;">
+              <i class="bi bi-person-plus-fill fs-3"></i>
+            </div>
+            <h3 class="fw-bold" style="color: var(--hijau-tua);">Daftar Akun Baru</h3>
+            <p class="text-muted small">Buat akun untuk memesan peci dan memantau riwayat transaksi Anda</p>
+          </div>
+
+          <!-- Alert Pesan Error / Sukses -->
+          <div id="authAlert" class="alert d-none" role="alert"></div>
+
+          <!-- Form Registrasi -->
+          <form onsubmit="prosesDaftar(event)">
+            <div class="mb-3">
+              <label for="daftarNama" class="form-label fw-semibold">Nama Lengkap *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-person"></i></span>
+                <input type="text" class="form-control" id="daftarNama" placeholder="Contoh: Ahmad Fauzi" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="daftarEmail" class="form-label fw-semibold">Alamat Email *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                <input type="email" class="form-control" id="daftarEmail" placeholder="nama@email.com" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="daftarWa" class="form-label fw-semibold">Nomor WhatsApp *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-whatsapp"></i></span>
+                <input type="tel" class="form-control" id="daftarWa" placeholder="08xxxxxxxxxx" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="daftarPassword" class="form-label fw-semibold">Kata Sandi *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                <input type="password" class="form-control" id="daftarPassword" placeholder="Minimal 6 karakter" minlength="6" required />
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="daftarKonfirmasiPassword" class="form-label fw-semibold">Konfirmasi Kata Sandi *</label>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                <input type="password" class="form-control" id="daftarKonfirmasiPassword" placeholder="Ulangi kata sandi" minlength="6" required />
+              </div>
+            </div>
+
+            <button type="submit" id="btnDaftar" class="btn btn-rahmat w-100 py-2 fw-bold">
+              <i class="bi bi-person-plus-fill me-1"></i> Daftar Sekarang
+            </button>
+          </form>
+
+          <div class="text-center mt-4 pt-3 border-top">
+            <span class="text-muted small">Sudah memiliki akun? </span>
+            <a href="login.html" class="fw-semibold text-decoration-none" style="color: var(--hijau-muda);">Masuk di sini</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Supabase JS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Konfigurasi & Modul Auth -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

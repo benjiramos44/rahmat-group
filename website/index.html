@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rahmat Group – Peci Berkualitas</title>
+  <meta name="description" content="Rahmat Group menjual peci (songkok) berkualitas tinggi. Pesan langsung atau via WhatsApp." />
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Style Kustom -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <i class="bi bi-award-fill me-1"></i>RAHMAT <span>GROUP</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="produk.html">Produk</a></li>
+          <li class="nav-item"><a class="nav-link" href="cara-pesan.html">Cara Pesan</a></li>
+          <li class="nav-item"><a class="nav-link" href="tentang.html">Tentang Kami</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</a></li>
+          <li class="nav-item"><a class="nav-link" href="akun.html"><i class="bi bi-person-circle me-1"></i>Akun Saya</a></li>
+          <li class="nav-item">
+            <a class="nav-link nav-cart-btn" href="keranjang.html" title="Keranjang Belanja">
+              <i class="bi bi-cart3 fs-5"></i>
+              <span class="cart-badge">0</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero">
+    <!-- Latar Belakang Sutra Hijau Emas Bergerak -->
+    <div class="hero-bg" aria-hidden="true"></div>
+    <!-- Lapisan Gradasi Gelap Tipis (Kontras Teks) -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <!-- Canvas Partikel Emas Melayang -->
+    <canvas id="heroParticles" class="hero-particles" aria-hidden="true"></canvas>
+
+    <div class="container position-relative" style="z-index: 4;">
+      <div class="row align-items-center">
+        <div class="col-lg-6">
+          <h1>Peci Berkualitas<br>dari <span>Rahmat Group</span></h1>
+          <p class="lead mt-3 mb-4">
+            Peci & songkok pilihan terbaik — dibuat dengan bahan premium,
+            nyaman dipakai, dan tampil elegan di setiap kesempatan.
+          </p>
+          <div class="d-flex flex-wrap gap-3 justify-content-lg-start justify-content-center">
+            <a href="produk.html" class="btn-emas btn">
+              <i class="bi bi-grid-fill me-1"></i> Lihat Produk
+            </a>
+            <a href="cara-pesan.html" class="btn-wa btn">
+              <i class="bi bi-whatsapp me-1"></i> Pesan via WhatsApp
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-6 text-center mt-5 mt-lg-0">
+          <img src="gambar/hero.jpg" alt="Peci Rahmat Group" class="hero-img"
+               onerror="this.style.display='none'">
+          <!-- Placeholder jika foto belum ada -->
+          <div id="heroPlaceholder" class="hero-img d-flex align-items-center justify-content-center"
+               style="background:rgba(255,255,255,0.1); min-height:300px; border-radius:20px;">
+            <div class="text-center text-white">
+              <i class="bi bi-image" style="font-size:5rem; opacity:0.4;"></i>
+              <p class="mt-2 opacity-50">Foto produk akan tampil di sini</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== KEUNGGULAN ========== -->
+  <section class="section-pad">
+    <div class="container text-center">
+      <h2 class="section-title">Mengapa Memilih Kami?</h2>
+      <div class="divider-emas mx-auto"></div>
+      <p class="section-subtitle">Kepercayaan Anda adalah prioritas kami</p>
+
+      <div class="row g-4">
+        <div class="col-sm-6 col-lg-3">
+          <div class="keunggulan-card">
+            <div class="icon">🧵</div>
+            <h5>Bahan Premium</h5>
+            <p class="text-muted small">Dipilih dari bahan terbaik untuk kenyamanan dan ketahanan jangka panjang.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="keunggulan-card">
+            <div class="icon">✅</div>
+            <h5>Kualitas Terjamin</h5>
+            <p class="text-muted small">Setiap produk melalui quality control ketat sebelum sampai ke tangan Anda.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="keunggulan-card">
+            <div class="icon">🚚</div>
+            <h5>Pengiriman Cepat</h5>
+            <p class="text-muted small">Siap kirim ke seluruh Indonesia. Proses cepat setelah pembayaran dikonfirmasi.</p>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="keunggulan-card">
+            <div class="icon">💬</div>
+            <h5>Layanan Ramah</h5>
+            <p class="text-muted small">Tim kami siap membantu pertanyaan Anda kapan saja via WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUK UNGGULAN ========== -->
+  <section class="section-pad bg-hijau-muda">
+    <div class="container text-center">
+      <h2 class="section-title">Produk Unggulan</h2>
+      <div class="divider-emas mx-auto"></div>
+      <p class="section-subtitle">Pilihan peci terlaris kami</p>
+
+      <div class="row" id="produkUnggulan">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+
+      <a href="produk.html" class="btn-rahmat btn mt-3">
+        Lihat Semua Produk <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== CTA WHATSAPP ========== -->
+  <section class="section-pad" style="background: linear-gradient(135deg, #1a4731, #2d7a4f); color: white; text-align: center;">
+    <div class="container">
+      <h2 class="fw-bold mb-3">Mau Pesan Langsung?</h2>
+      <p class="mb-4" style="opacity:0.9; font-size:1.1rem;">
+        Hubungi kami sekarang via WhatsApp — kami siap melayani Anda!
+      </p>
+      <a href="https://wa.me/6281234567890" target="_blank" class="btn-wa btn btn-lg">
+        <i class="bi bi-whatsapp me-2"></i> Chat WhatsApp Sekarang
+      </a>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5><i class="bi bi-award-fill me-1"></i> Rahmat Group</h5>
+          <p class="small" style="opacity:0.75;">
+            Produsen peci & songkok berkualitas tinggi. Melayani pembelian eceran dan grosir.
+          </p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Halaman</h5>
+          <ul class="list-unstyled small">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="produk.html">Produk</a></li>
+            <li><a href="cara-pesan.html">Cara Pesan</a></li>
+            <li><a href="tentang.html">Tentang Kami</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h5>Hubungi Kami</h5>
+          <ul class="list-unstyled small">
+            <li><i class="bi bi-whatsapp me-2"></i><a href="https://wa.me/6281234567890">+62 812-3456-7890</a></li>
+            <li class="mt-1"><i class="bi bi-geo-alt me-2"></i>Alamat toko Anda di sini</li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="footer-bottom">© 2024 Rahmat Group. Semua hak dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Tombol WA Melayang -->
+  <a href="https://wa.me/6285608433105" class="wa-float" target="_blank" title="Chat WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Data Produk & Script -->
+  <script src="js/produk.js"></script>
+  <script src="js/script.js"></script>
+  <script>
+    // Tampilkan 3 produk unggulan di beranda
+    renderProduk("produkUnggulan", 3);
+
+    // Inisialisasi efek partikel emas melayang di hero section
+    if (typeof inisialisasiPartikelEmas === "function") {
+      inisialisasiPartikelEmas();
+    }
+
+    // Sembunyikan placeholder hero jika foto berhasil dimuat
+    document.querySelector('.hero-img:not(#heroPlaceholder)').addEventListener('load', function() {
+      document.getElementById('heroPlaceholder').style.display = 'none';
+    });
+  </script>
+</body>
+</html>

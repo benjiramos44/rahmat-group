@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin Toko Songkok – Rahmat Group</title>
+  <!-- Font Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- CSS Admin dengan Sidebar Layout -->
+  <link rel="stylesheet" href="../css/admin.css" />
+</head>
+<body>
+
+  <div class="admin-container">
+
+    <!-- ============================================================
+         SIDEBAR KIRI (8 Menu Utama Toko Songkok)
+         ============================================================ -->
+    <aside class="admin-sidebar">
+      
+      <!-- Brand & Header Sidebar -->
+      <div class="sidebar-header">
+        <a href="index.html" class="sidebar-brand">
+          <span class="dot"></span>
+          Rahmat Group
+        </a>
+        <div class="sidebar-subbrand">Panel admin toko songkok</div>
+      </div>
+
+      <!-- Navigasi Menu 8 Halaman Utama -->
+      <nav class="sidebar-nav">
+        
+        <!-- 1. Ringkasan -->
+        <button type="button" class="sidebar-btn active" data-tab="ringkasan" onclick="bukaHalamanSidebar('ringkasan')">
+          <span class="sidebar-btn-title">📊 Ringkasan</span>
+          <span class="sidebar-btn-sub">Pendapatan, stok</span>
+        </button>
+
+        <!-- 2. Pesanan -->
+        <button type="button" class="sidebar-btn" data-tab="pesanan" onclick="bukaHalamanSidebar('pesanan')">
+          <span class="sidebar-btn-title">📦 Pesanan</span>
+          <span class="sidebar-btn-sub">Status pesanan</span>
+        </button>
+
+        <!-- 3. Produk -->
+        <button type="button" class="sidebar-btn" data-tab="produk" onclick="bukaHalamanSidebar('produk')">
+          <span class="sidebar-btn-title">🎩 Produk</span>
+          <span class="sidebar-btn-sub">Produk & varian</span>
+        </button>
+
+        <!-- 4. Stok & gudang -->
+        <button type="button" class="sidebar-btn" data-tab="stok" onclick="bukaHalamanSidebar('stok')">
+          <span class="sidebar-btn-title">🏬 Stok & gudang</span>
+          <span class="sidebar-btn-sub">Riwayat stok</span>
+        </button>
+
+        <!-- 5. Pelanggan -->
+        <button type="button" class="sidebar-btn" data-tab="pelanggan" onclick="bukaHalamanSidebar('pelanggan')">
+          <span class="sidebar-btn-title">👥 Pelanggan</span>
+          <span class="sidebar-btn-sub">Riwayat pembeli</span>
+        </button>
+
+        <!-- 6. Laporan -->
+        <button type="button" class="sidebar-btn" data-tab="laporan" onclick="bukaHalamanSidebar('laporan')">
+          <span class="sidebar-btn-title">📈 Laporan</span>
+          <span class="sidebar-btn-sub">Penjualan & laba</span>
+        </button>
+
+        <!-- 7. Promo -->
+        <button type="button" class="sidebar-btn" data-tab="promo" onclick="bukaHalamanSidebar('promo')">
+          <span class="sidebar-btn-title">🎟️ Promo</span>
+          <span class="sidebar-btn-sub">Voucher & diskon</span>
+        </button>
+
+        <!-- 8. Pengaturan -->
+        <button type="button" class="sidebar-btn" data-tab="pengaturan" onclick="bukaHalamanSidebar('pengaturan')">
+          <span class="sidebar-btn-title">⚙️ Pengaturan</span>
+          <span class="sidebar-btn-sub">Info toko</span>
+        </button>
+
+      </nav>
+
+      <!-- Footer Sidebar: Tombol Keluar -->
+      <div class="sidebar-footer">
+        <a href="../login.html" class="btn-sidebar-keluar">
+          🚪 Keluar
+        </a>
+      </div>
+
+    </aside>
+
+    <!-- ============================================================
+         KONTEN UTAMA (Berubah dinamis tergantung menu sidebar)
+         ============================================================ -->
+    <div class="admin-main-wrapper">
+
+      <!-- Topbar Mobile (Hanya muncul di HP / Tablet) -->
+      <div class="admin-topbar-mobile">
+        <div class="sidebar-brand">
+          <span class="dot"></span>
+          Rahmat Group
+        </div>
+        <button class="btn-menu-toggle" onclick="toggleSidebarMobile()">
+          ☰ Menu
+        </button>
+      </div>
+
+      <!-- Area Konten Utama -->
+      <main class="admin-content-area">
+
+        <!-- ==========================================
+             1. KONTEN TAB: RINGKASAN
+             ========================================== -->
+        <section class="tab-section active" id="tab-ringkasan">
+          <div class="panel-judul-area">
+            <h1 class="panel-judul">Ringkasan</h1>
+            <p class="panel-subjudul">Pendapatan, stok</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <span class="stat-angka">Rp 4,2 jt</span>
+              <span class="stat-label">Pendapatan Hari Ini</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-angka">18</span>
+              <span class="stat-label">Pesanan Masuk</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-angka">6</span>
+              <span class="stat-label">Jenis Produk Aktif</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-angka">143</span>
+              <span class="stat-label">Total Pelanggan</span>
+            </div>
+          </div>
+
+          <div class="chart-dua-kolom">
+            <div class="kotak-chart">
+              <p class="kotak-chart-judul">📈 Pendapatan 7 Hari Terakhir</p>
+              <div class="chart-wrap">
+                <canvas id="chartPendapatan"></canvas>
+              </div>
+            </div>
+            <div class="kotak-chart">
+              <p class="kotak-chart-judul">🧾 Status Pesanan Bulan Ini</p>
+              <div class="chart-wrap">
+                <canvas id="chartStatusPesanan"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             2. KONTEN TAB: PESANAN
+             ========================================== -->
+        <section class="tab-section" id="tab-pesanan">
+          <div class="panel-judul-area">
+            <h1 class="panel-judul">Pesanan</h1>
+            <p class="panel-subjudul">Status pesanan</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-angka">18</span><span class="stat-label">Pesanan Hari Ini</span></div>
+            <div class="stat-box"><span class="stat-angka">5</span><span class="stat-label">Menunggu Konfirmasi</span></div>
+            <div class="stat-box"><span class="stat-angka">8</span><span class="stat-label">Sedang Dikirim</span></div>
+            <div class="stat-box"><span class="stat-angka">104</span><span class="stat-label">Total Selesai Bulan Ini</span></div>
+          </div>
+
+          <div class="kotak-chart">
+            <p class="kotak-chart-judul">📦 Tren Jumlah Pesanan 14 Hari Terakhir</p>
+            <div class="chart-wrap">
+              <canvas id="chartPesanan"></canvas>
+            </div>
+          </div>
+
+          <div class="kotak-tabel">
+            <p class="kotak-tabel-judul">📋 Pesanan Masuk Terbaru</p>
+            <table class="admin-tabel">
+              <thead>
+                <tr><th>No. Pesanan</th><th>Nama Pembeli</th><th>Produk</th><th>Total</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>RG-849201</td><td>Ahmad Fauzi</td><td>Peci Hitam Premium (M)</td><td>Rp 85.000</td><td><span class="badge-kuning">Menunggu</span></td></tr>
+                <tr><td>RG-849198</td><td>Budi Santoso</td><td>Peci Bordir Emas (L)</td><td>Rp 240.000</td><td><span class="badge-hijau">Selesai</span></td></tr>
+                <tr><td>RG-849195</td><td>Citra Dewi</td><td>Peci Putih Haji (M)</td><td>Rp 150.000</td><td><span class="badge-abu">Dikirim</span></td></tr>
+                <tr><td>RG-849190</td><td>Dian Rahayu</td><td>Peci Rajut Cokelat (L)</td><td>Rp 95.000</td><td><span class="badge-hijau">Selesai</span></td></tr>
+                <tr><td>RG-849188</td><td>Eka Prasetya</td><td>Peci Suede Abu (XL)</td><td>Rp 110.000</td><td><span class="badge-kuning">Diproses</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             3. KONTEN TAB: PRODUK
+             ========================================== -->
+        <section class="tab-section" id="tab-produk">
+          <div class="panel-judul-area">
+            <h1 class="panel-judul">Produk</h1>
+            <p class="panel-subjudul">Produk & varian</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-angka">6</span><span class="stat-label">Total Jenis Produk</span></div>
+            <div class="stat-box"><span class="stat-angka">24</span><span class="stat-label">Varian Ukuran Aktif</span></div>
+            <div class="stat-box"><span class="stat-angka">5</span><span class="stat-label">Produk Tersedia</span></div>
+            <div class="stat-box"><span class="stat-angka" style="color:#f87171;">1</span><span class="stat-label">Stok Habis</span></div>
+          </div>
+
+          <div class="kotak-chart">
+            <p class="kotak-chart-judul">🏆 Produk Terlaris Bulan Ini (Jumlah Unit Terjual)</p>
+            <div class="chart-wrap">
+              <canvas id="chartProdukLaris"></canvas>
+            </div>
+          </div>
+
+          <div class="kotak-tabel">
+            <p class="kotak-tabel-judul">📦 Katalog Produk Peci & Songkok</p>
+            <table class="admin-tabel">
+              <thead>
+                <tr><th>Nama Produk</th><th>Harga</th><th>Ukuran Tersedia</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Peci Hitam Polos Premium</td><td>Rp 85.000</td><td>S, M, L, XL</td><td><span class="badge-hijau">Tersedia</span></td></tr>
+                <tr><td>Peci Bordir Emas</td><td>Rp 120.000</td><td>S, M, L, XL</td><td><span class="badge-hijau">Tersedia</span></td></tr>
+                <tr><td>Peci Rajut Cokelat</td><td>Rp 95.000</td><td>M, L, XL</td><td><span class="badge-hijau">Tersedia</span></td></tr>
+                <tr><td>Peci Putih Haji</td><td>Rp 75.000</td><td>S, M, L, XL</td><td><span class="badge-hijau">Tersedia</span></td></tr>
+                <tr><td>Peci Hitam Bordir Motif</td><td>Rp 135.000</td><td>S, M, L, XL</td><td><span class="badge-hijau">Tersedia</span></td></tr>
+                <tr><td>Peci Suede Abu-abu</td><td>Rp 110.000</td><td>M, L, XL</td><td><span class="badge-merah">Stok Habis</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             4. KONTEN TAB: STOK & GUDANG
+             ========================================== -->
+        <section class="tab-section" id="tab-stok">
+          <div class="panel-judul-area">
+            <h1 class="panel-judul">Stok & gudang</h1>
+            <p class="panel-subjudul">Riwayat stok</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-angka">312</span><span class="stat-label">Total Stok Tersisa</span></div>
+            <div class="stat-box"><span class="stat-angka" style="color:#f87171;">1</span><span class="stat-label">Produk Stok Habis</span></div>
+            <div class="stat-box"><span class="stat-angka" style="color:#fbbf24;">2</span><span class="stat-label">Stok Hampir Habis</span></div>
+            <div class="stat-box"><span class="stat-angka">48</span><span class="stat-label">Produk Keluar Minggu Ini</span></div>
+          </div>
+
+          <div class="kotak-chart">
+            <p class="kotak-chart-judul">📊 Ketersediaan Stok per Variasi Ukuran (S, M, L, XL)</p>
+            <div class="chart-wrap">
+              <canvas id="chartStok"></canvas>
+            </div>
+          </div>
+
+          <div class="kotak-tabel">
+            <p class="kotak-tabel-judul">📋 Log Riwayat Keluar-Masuk Stok Gudang</p>
+            <table class="admin-tabel">
+              <thead>
+                <tr><th>Tanggal</th><th>Produk</th><th>Jenis Mutasi</th><th>Jumlah</th><th>Sisa Stok</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>09 Nov 2026</td><td>Peci Hitam Polos Premium (M)</td><td><span class="badge-merah">Keluar</span></td><td>-3</td><td>42</td></tr>
+                <tr><td>08 Nov 2026</td><td>Peci Bordir Emas (L)</td><td><span class="badge-merah">Keluar</span></td><td>-2</td><td>18</td></tr>
+                <tr><td>07 Nov 2026</td><td>Peci Putih Haji (S)</td><td><span class="badge-hijau">Masuk</span></td><td>+30</td><td>35</td></tr>
+                <tr><td>06 Nov 2026</td><td>Peci Rajut Cokelat (XL)</td><td><span class="badge-merah">Keluar</span></td><td>-1</td><td>7</td></tr>
+                <tr><td>05 Nov 2026</td><td>Peci Suede Abu-abu (M)</td><td><span class="badge-merah">Keluar</span></td><td>-1</td><td>0</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             5. KONTEN TAB: PELANGGAN
+             ========================================== -->
+        <section class="tab-section" id="tab-pelanggan">
+          <div class="panel-judul-area">
+            <h1 class="panel-judul">Pelanggan</h1>
+            <p class="panel-subjudul">Riwayat pembeli</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-angka">143</span><span class="stat-label">Total Pelanggan</span></div>
+            <div class="stat-box"><span class="stat-angka">27</span><span class="stat-label">Pelanggan Baru Bulan Ini</span></div>
+            <div class="stat-box"><span class="stat-angka">68%</span><span class="stat-label">Pembeli Berulang</span></div>
+            <div class="stat-box"><span class="stat-angka">Rp 94 rb</span><span class="stat-label">Rata-rata Nilai Pesanan</span></div>
+          </div>
+
+          <div class="kotak-chart">
+            <p class="kotak-chart-judul">👥 Pertumbuhan Pelanggan Baru (6 Bulan Terakhir)</p>
+            <div class="chart-wrap">
+              <canvas id="chartPelanggan"></canvas>
+            </div>
+          </div>
+
+          <div class="kotak-tabel">
+            <p class="kotak-tabel-judul">📋 Daftar Pelanggan Aktif</p>
+            <table class="admin-tabel">
+              <thead>
+                <tr><th>Nama Pembeli</th><th>No. WhatsApp</th><th>Total Pesanan</th><th>Terakhir Belanja</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Ahmad Fauzi</td><td>0812-xxxx-1001</td><td>3 pesanan</td><td>09 Nov 2026</td></tr>
+                <tr><td>Budi Santoso</td><td>0813-xxxx-2002</td><td>7 pesanan</td><td>08 Nov 2026</td></tr>
+                <tr><td>Citra Dewi</td><td>0857-xxxx-3003</td><td>2 pesanan</td><td>07 Nov 2026</td></tr>
+                <tr><td>Dian Rahayu</td><td>0821-xxxx-4004</td><td>1 pesanan</td><td>06 Nov 2026</td></tr>
+                <tr><td>Eka Prasetya</td><td>0878-xxxx-5005</td><td>5 pesanan</td><td>05 Nov 2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             6. KONTEN TAB: LAPORAN
+             ========================================== -->
+        <section class="tab-section" id="tab-laporan">
+          <div class="panel-judul-area">
+            <h1 class="panel-judul">Laporan</h1>
+            <p class="panel-subjudul">Penjualan & laba</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-angka">Rp 24,8 jt</span><span class="stat-label">Omzet Bulan Ini</span></div>
+            <div class="stat-box"><span class="stat-angka">Rp 9,1 jt</span><span class="stat-label">Laba Bersih Bulan Ini</span></div>
+            <div class="stat-box"><span class="stat-angka">267</span><span class="stat-label">Total Unit Terjual</span></div>
+            <div class="stat-box"><span class="stat-angka">+18%</span><span class="stat-label">Pertumbuhan vs Bulan Lalu</span></div>
+          </div>
+
+          <div class="kotak-chart">
+            <p class="kotak-chart-judul">💰 Tren Penjualan (Omzet) & Laba Bersih (6 Bulan Terakhir)</p>
+            <div class="chart-wrap">
+              <canvas id="chartLaporan"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-dua-kolom">
+            <div class="kotak-chart">
+              <p class="kotak-chart-judul">📊 Kontribusi Omzet per Model Peci</p>
+              <div class="chart-wrap">
+                <canvas id="chartKontribusi"></canvas>
+              </div>
+            </div>
+            <div class="kotak-chart">
+              <p class="kotak-chart-judul">📦 Volume Unit Terjual Bulanan</p>
+              <div class="chart-wrap">
+                <canvas id="chartUnit"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             7. KONTEN TAB: PROMO
+             ========================================== -->
+        <section class="tab-section" id="tab-promo">
+          <div class="panel-judul-area">
+            <h1 class="panel-judul">Promo</h1>
+            <p class="panel-subjudul">Voucher & diskon</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-angka">5</span><span class="stat-label">Voucher Aktif</span></div>
+            <div class="stat-box"><span class="stat-angka">-70%</span><span class="stat-label">Diskon Tertinggi</span></div>
+            <div class="stat-box"><span class="stat-angka">70</span><span class="stat-label">Total Klaim Kupon</span></div>
+            <div class="stat-box"><span class="stat-angka">Rp 2,4 jt</span><span class="stat-label">Total Potongan Diberikan</span></div>
+          </div>
+
+          <div class="kotak-chart">
+            <p class="kotak-chart-judul">🎟️ Rincian Penggunaan Voucher & Diskon Promo</p>
+            <div class="chart-wrap">
+              <canvas id="chartPromo"></canvas>
+            </div>
+          </div>
+
+          <div class="kotak-tabel">
+            <p class="kotak-tabel-judul">📋 Daftar Kupon Voucher Berjalan</p>
+            <table class="admin-tabel">
+              <thead>
+                <tr><th>Kode Promo</th><th>Nama Program</th><th>Besaran Diskon</th><th>Klaim Terpakai</th><th>Masa Berlaku</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>FLASHSALE70</strong></td><td>Flash Sale Peci Akhir Pekan</td><td><span class="badge-merah">-70%</span></td><td>25 / 30 klaim</td><td>Hingga 30 Nov 2026</td><td><span class="badge-hijau">Aktif</span></td></tr>
+                <tr><td><strong>JUMATBERKAH</strong></td><td>Promo Sholat Jumat</td><td><span class="badge-kuning">-20%</span></td><td>20 / 25 klaim</td><td>Setiap Jumat</td><td><span class="badge-hijau">Aktif</span></td></tr>
+                <tr><td><strong>PECIHAJI</strong></td><td>Diskon Paket Haji & Umroh</td><td><span class="badge-kuning">-Rp 25.000</span></td><td>15 / 20 klaim</td><td>Hingga 15 Des 2026</td><td><span class="badge-hijau">Aktif</span></td></tr>
+                <tr><td><strong>MEMBERBARU</strong></td><td>Kupon Pendaftar Baru</td><td><span class="badge-hijau">-10%</span></td><td>10 / 15 klaim</td><td>Selalu Aktif</td><td><span class="badge-hijau">Aktif</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             8. KONTEN TAB: PENGATURAN
+             ========================================== -->
+        <section class="tab-section" id="tab-pengaturan">
+          <div class="panel-judul-area">
+            <h1 class="panel-judul">Pengaturan</h1>
+            <p class="panel-subjudul">Info toko</p>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box"><span class="stat-angka">100%</span><span class="stat-label">Kelengkapan Profil Toko</span></div>
+            <div class="stat-box"><span class="stat-angka">Aktif</span><span class="stat-label">Status Toko Online</span></div>
+            <div class="stat-box"><span class="stat-angka">4</span><span class="stat-label">Rekening & E-Wallet</span></div>
+            <div class="stat-box"><span class="stat-angka">5</span><span class="stat-label">Kurir Ekspedisi</span></div>
+          </div>
+
+          <div class="kotak-chart">
+            <p class="kotak-chart-judul">⚙️ Status Kesiapan & Integrasi Layanan Toko</p>
+            <div class="chart-wrap">
+              <canvas id="chartPengaturan"></canvas>
+            </div>
+          </div>
+
+          <div class="kotak-tabel">
+            <p class="kotak-tabel-judul">🏬 Pengaturan Informasi Toko Songkok</p>
+            
+            <div class="form-grup">
+              <label class="form-label-admin">Nama Usaha / Toko</label>
+              <input type="text" class="form-input-admin" value="RAHMAT GROUP" />
+            </div>
+
+            <div class="form-grup">
+              <label class="form-label-admin">Slogan / Tagline Usaha</label>
+              <input type="text" class="form-input-admin" value="Peci & Songkok Berkualitas Premium Indonesia" />
+            </div>
+
+            <div class="form-grup">
+              <label class="form-label-admin">Nomor WhatsApp Resmi Pemesanan</label>
+              <input type="text" class="form-input-admin" value="+62 812-3456-7890" />
+            </div>
+
+            <div class="form-grup">
+              <label class="form-label-admin">Alamat Workshop & Toko Fisik</label>
+              <input type="text" class="form-input-admin" value="Pusat Kerajinan Songkok, Jawa Timur, Indonesia" />
+            </div>
+
+            <div class="form-grup">
+              <label class="form-label-admin">Jam Layanan Operasional</label>
+              <input type="text" class="form-input-admin" value="Senin - Sabtu: 08.00 - 21.00 WIB | Minggu: 09.00 - 17.00 WIB" />
+            </div>
+
+            <div class="form-grup">
+              <label class="form-label-admin">Rekening Pembayaran Utama</label>
+              <input type="text" class="form-input-admin" value="Bank BRI: 1234-01-000567-50-8 a.n Rahmat Group" />
+            </div>
+
+            <button class="btn-simpan" type="button" onclick="alert('Pengaturan info toko berhasil diperbarui!')">
+              Simpan Pengaturan
+            </button>
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <!-- CDN Chart.js & Script Admin Interaktif -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
