@@ -43,7 +43,7 @@ export default async function BerandaPage() {
           <div className="row align-items-center">
             <div className="col-lg-7 text-center text-lg-start">
               <h1>
-                Peci Berkualitas<br />
+                Peci Berkualitid<br />
                 dari <span>Rahmat Group</span>
               </h1>
               <p className="lead mt-3 mb-4 mx-auto mx-lg-0">
