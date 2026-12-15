@@ -43,13 +43,9 @@ export default async function BerandaPage() {
           <div className="row align-items-center">
             <div className="col-lg-7 text-center text-lg-start">
               <h1>
-                Peci Berkualitid<br />
+                Peci Berkualitas<br />
                 dari <span>Rahmat Group</span>
               </h1>
-              <p className="lead mt-3 mb-4 mx-auto mx-lg-0">
-                Peci &amp; songkok pilihan terbaik — dibuat dengan bahan premium,
-                nyaman dipakai, dan tampil elegan di setiap kesempatan.
-              </p>
               <div className="d-flex flex-wrap gap-3 justify-content-lg-start justify-content-center">
                 <Link href="/produk" className="btn-emas btn">
                   <i className="bi bi-grid-fill me-1"></i> Lihat Produk
