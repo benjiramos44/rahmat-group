@@ -190,3 +190,9 @@ update_01.sql sudah dijalankan di Supabase (promo, pesanan, pesanan_item, buat_p
 1. `components/admin/StokAdminClient.js` mengelompokkan ukuran di bawah satu header per produk (foto kecil, nama, total stok) dengan kontrol sebaris `[-1] [input] [+1] [+10]` (bilangan bulat 0–100000) dan kartu dua tingkat di layar HP 360px.
 2. Menambahkan penanda baris berubah (`● belum disimpan`), tombol `Simpan` nonaktif bila tidak berubah, tombol `Simpan semua perubahan` beserta ringkasan hasil, peringatan keluar halaman, serta `router.refresh()` setelah simpan.
 3. `app/admin/admin.css` menambahkan `white-space: nowrap` dan `display: inline-block` pada `.badge-*` (`Habis`, `Menipis`, jumlah stok) agar lencana tidak pecah dua baris.
+
+
+## Tahap Selesai: Template Pesan WhatsApp Admin ke Pembeli
+1. Membuat `lib/pesan.js` berisi template pesan formal untuk status `baru`, `dikonfirmasi`, `selesai`, dan `batal` serta fungsi `susunPesanAdmin(pesanan, items, status)` tanpa menyertakan kode pesanan.
+2. Format `{daftar_item}` dan `{total}` memakai `formatRupiah` dari `lib/format.js`, disisipkan sebagai teks biasa tanpa HTML, dan di-encode dengan `encodeURIComponent` pada tautan `wa.me`.
+3. Tombol `Hubungi pembeli` di `components/admin/DetailPesananClient.js` kini membuka modal pratinjau pesan sesuai status saat itu dengan tombol `Salin pesan` dan `Buka WhatsApp`.

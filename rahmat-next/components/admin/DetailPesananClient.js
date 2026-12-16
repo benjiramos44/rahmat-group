@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { buatSupabaseBrowser } from "@/lib/supabase/client";
 import { formatRupiah } from "@/lib/format";
+import { susunPesanAdmin } from "@/lib/pesan";
 import { BadgeStatus } from "@/components/admin/PesananAdminClient";
 
 function formatTanggalWIB(iso) {
@@ -36,8 +37,21 @@ export default function DetailPesananClient({ pesananAwal, items = [] }) {
     sedangProses: false,
   });
 
-  const teksSapaanWA = `Halo ${pesananAwal.nama_pemesan}, kami dari Rahmat Group ingin mengonfirmasi pesanan Anda dengan kode ${pesananAwal.kode_pesanan}.`;
-  const urlWA = `https://wa.me/${pesananAwal.nomor_wa}?text=${encodeURIComponent(teksSapaanWA)}`;
+  const [modalWA, setModalWA] = useState(false);
+  const [sudahSalin, setSudahSalin] = useState(false);
+
+  const teksPesanWA = susunPesanAdmin(pesananAwal, items, status);
+  const urlWA = `https://wa.me/${pesananAwal.nomor_wa}?text=${encodeURIComponent(teksPesanWA)}`;
+
+  const handleSalinPesan = async () => {
+    try {
+      await navigator.clipboard.writeText(teksPesanWA);
+      setSudahSalin(true);
+      setTimeout(() => setSudahSalin(false), 2000);
+    } catch {
+      setNotifikasi({ tipe: "error", teks: "Gagal menyalin pesan ke clipboard." });
+    }
+  };
 
   const bukaModalUbahStatus = (targetStatus) => {
     let judul = "Konfirmasi Perubahan Status";
@@ -139,14 +153,16 @@ export default function DetailPesananClient({ pesananAwal, items = [] }) {
           <p className="panel-subjudul">Dibuat pada {formatTanggalWIB(pesananAwal.dibuat_pada)}</p>
         </div>
 
-        <a
-          href={urlWA}
-          target="_blank"
-          rel="noopener noreferrer"
+        <button
+          type="button"
           className="btn btn-success btn-sm"
+          onClick={() => {
+            setSudahSalin(false);
+            setModalWA(true);
+          }}
         >
           <i className="bi bi-whatsapp me-1"></i> Hubungi pembeli
-        </a>
+        </button>
       </div>
 
       {notifikasi.teks && (
@@ -336,6 +352,52 @@ export default function DetailPesananClient({ pesananAwal, items = [] }) {
                 >
                   {modalStatus.sedangProses ? "Memproses..." : "Ya, Lanjutkan"}
                 </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Modal Pratinjau Pesan WhatsApp */}
+      {modalWA && (
+        <div
+          className="modal show d-block"
+          style={{ backgroundColor: "rgba(0,0,0,0.65)" }}
+          tabIndex="-1"
+        >
+          <div className="modal-dialog modal-dialog-centered">
+            <div className="modal-content bg-dark text-white border-secondary">
+              <div className="modal-header border-secondary">
+                <h5 className="modal-title">Pratinjau Pesan WhatsApp ({status})</h5>
+                <button
+                  type="button"
+                  className="btn-close btn-close-white"
+                  onClick={() => setModalWA(false)}
+                ></button>
+              </div>
+              <div className="modal-body">
+                <pre
+                  className="form-input-admin small mb-0"
+                  style={{ whiteSpace: "pre-wrap", fontFamily: "inherit", maxHeight: "320px", overflowY: "auto" }}
+                >
+                  {teksPesanWA}
+                </pre>
+              </div>
+              <div className="modal-footer border-secondary">
+                <button
+                  type="button"
+                  className="btn btn-outline-light btn-sm"
+                  onClick={handleSalinPesan}
+                >
+                  {sudahSalin ? "✓ Tersalin" : "Salin pesan"}
+                </button>
+                <a
+                  href={urlWA}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-success btn-sm"
+                >
+                  <i className="bi bi-whatsapp me-1"></i> Buka WhatsApp
+                </a>
               </div>
             </div>
           </div>
