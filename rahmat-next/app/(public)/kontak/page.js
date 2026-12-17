@@ -96,21 +96,25 @@ export default async function KontakPage() {
                     borderRadius: "16px",
                     overflow: "hidden",
                     border: "2px solid #eaf4ee",
-                    background: "#eaf4ee",
-                    minHeight: "260px",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    flexDirection: "column",
                   }}
                 >
-                  <i className="bi bi-map" style={{ fontSize: "3.5rem", color: "#2d7a4f", opacity: 0.3 }}></i>
-                  <p className="text-muted mt-2 small">Peta Google Maps toko akan disematkan di sini</p>
+                  <iframe
+                    title="Peta Lokasi Rahmat Group - Cerme Lor, Gresik"
+                    src="https://maps.google.com/maps?q=QHFC%2BP2W%2C%20Cerme%20Lor%2C%20Kec.%20Cerme%2C%20Kabupaten%20Gresik&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                    width="100%"
+                    height="300"
+                    style={{ border: 0, display: "block" }}
+                    allowFullScreen
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+                <div className="mt-2">
                   <a
-                    href="https://maps.google.com"
+                    href="https://www.google.com/maps/search/?api=1&query=QHFC%2BP2W%2C%20Cerme%20Lor%2C%20Kec.%20Cerme%2C%20Kabupaten%20Gresik"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-rahmat btn btn-sm mt-1"
+                    className="btn-rahmat btn btn-sm"
                   >
                     <i className="bi bi-box-arrow-up-right me-1"></i>Buka di Google Maps
                   </a>
